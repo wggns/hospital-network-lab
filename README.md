@@ -2,7 +2,7 @@
 
 A scaled model of a two-site hospital network, built and configured from scratch in Cisco Packet Tracer as CCNA practice. It covers switching, routing, redundancy and security, and it isolates guest and medical-device traffic from patient data the way a real hospital network should.
 
-![Final topology](screenshots/01-topology.png)
+![Final topology](01-topology.png)
 
 *Final topology with every link up. The orange link at DSW2 is Rapid PVST+ blocking the redundant uplink to ASW2. That is intended behaviour, and the link takes over if the primary path fails.*
 
@@ -72,7 +72,7 @@ In each user VLAN, **.1** is the HSRP virtual gateway, **.2** is DSW1, **.3** is
 ### 1. Device hardening (all 8 network devices)
 Hostnames, a hashed enable secret, password encryption, a login banner, a local admin account, RSA keys, **SSH version 2 only** (Telnet disabled), console login and an idle timeout.
 
-![R1 base configuration](screenshots/02-r1-hardening.png)
+![R1 base configuration](02-r1-hardening.png)
 
 ### 2. Switching: VLANs, trunks, EtherChannel, STP
 - 802.1Q trunks with **native VLAN 999** and explicit allowed-VLAN lists
@@ -81,14 +81,14 @@ Hostnames, a hashed enable secret, password encryption, a login banner, a local 
 - PortFast and BPDU Guard on every access port
 - All unused ports shut down and parked in VLAN 999
 
-![DSW1 VLANs](screenshots/03-dsw1-vlans.png)
+![DSW1 VLANs](03-dsw1-vlans.png)
 
 *The native VLAN mismatch messages at the bottom are a real problem I caught and fixed. See Troubleshooting below.*
 
 ### 3. Inter-VLAN routing and HSRP
 SVIs on both 3650 core switches route between departments. **HSRP** gives every VLAN one virtual gateway (.1): DSW1 is active (priority 110, preempt) and DSW2 is standby. DHCP requests are relayed to R1 with `ip helper-address`.
 
-![HSRP coming up on DSW1](screenshots/04-dsw1-hsrp.png)
+![HSRP coming up on DSW1](04-dsw1-hsrp.png)
 
 ### 4. Routing, DHCP and NAT
 - **OSPF area 0** across R1, DSW1, DSW2 and R2, with R1 advertising the default route (`default-information originate`)
@@ -121,8 +121,8 @@ Design notes:
 - `bootps` is permitted first so DHCP keeps working behind the ACL.
 - `224.0.0.2 eq 1985` lets HSRP hellos through. Without it, the final deny would block them and both core switches would become active.
 
-![DSW1 ACLs](screenshots/06-dsw1-acls.png)
-![R2 guest ACL](screenshots/07-r2-guest-acl.png)
+![DSW1 ACLs](06-dsw1-acls.png)
+![R2 guest ACL](07-r2-guest-acl.png)
 
 ---
 
@@ -145,16 +145,16 @@ Design notes:
 The first ping in a few tests times out while ARP resolves. That is expected.
 
 **Clinical: routing and internet work**
-![Clinical tests](screenshots/05-clinical-tests.png)
+![Clinical tests](05-clinical-tests.png)
 
 **Guest-Laptop: PACS blocked, internet allowed**
-![Guest laptop test](screenshots/08-guest-laptop-test.png)
+![Guest laptop test](08-guest-laptop-test.png)
 
 **Clinic guest: blocked at R2, internet allowed**
-![Clinic guest test](screenshots/09-clinic-guest-test.png)
+![Clinic guest test](09-clinic-guest-test.png)
 
 **Infusion-Pump: reaches the clinical station only**
-![Infusion pump test](screenshots/11-pump-test.png)
+![Infusion pump test](11-pump-test.png)
 
 ---
 
@@ -183,7 +183,7 @@ Real problems I hit during the build, and how I found each one.
 - *Fix:* pinged the correct address, and got 4/4 replies.
 - *Takeaway:* "Request timed out" usually means nothing answered. "Destination host unreachable" means a router refused or could not forward the traffic.
 
-![Pump troubleshooting](screenshots/10-pump-troubleshooting.png)
+![Pump troubleshooting](10-pump-troubleshooting.png)
 
 **5. Smaller mistakes**
 - A config pasted into the wrong device window renamed ASW3 to "ASW2". I fixed the hostname and regenerated its RSA keys.
