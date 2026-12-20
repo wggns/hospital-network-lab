@@ -130,17 +130,17 @@ Design notes:
 
 | Test | Source | Destination | Expected | Result |
 |---|---|---|---|---|
-| Inter-VLAN routing | Clinical (VLAN 10) | PACS (VLAN 30) | Allowed | ✅ Replies, TTL 127 (1 hop) |
-| Internet and NAT | Clinical | 8.8.8.8 | Allowed | ✅ Replies, TTL 125 (3 hops) |
-| Guest isolation | Guest-Laptop | PACS | Blocked | ✅ Unreachable from DSW1 (192.168.60.2) |
-| Guest internet | Guest-Laptop | 8.8.8.8 | Allowed | ✅ Replies |
-| Clinic guest isolation | Clinic guest | PACS, Clinical | Blocked | ✅ Unreachable from R2 (192.168.160.1) |
-| Clinic guest internet | Clinic guest | 8.8.8.8 | Allowed | ✅ 4/4 replies |
-| IoT → clinical | Infusion-Pump | Clinical PC | Allowed | ✅ 4/4 replies |
-| IoT → PACS | Infusion-Pump | PACS | Blocked | ✅ Unreachable from DSW1 (192.168.50.2) |
-| IoT → internet | Infusion-Pump | 8.8.8.8 | Blocked | ✅ Unreachable |
-| OSPF | R1 | | Core neighbors FULL | ✅ 2.2.2.2 (DSW1) and 3.3.3.3 (DSW2); R2's routes confirmed by the clinic tests |
-| EtherChannel | DSW1 | | Po1 bundled | ✅ Po1(SU), Gi1/0/1(P), Gi1/0/2(P) |
+| Inter-VLAN routing | Clinical (VLAN 10) | PACS (VLAN 30) | Allowed |  Replies, TTL 127 (1 hop) |
+| Internet and NAT | Clinical | 8.8.8.8 | Allowed |  Replies, TTL 125 (3 hops) |
+| Guest isolation | Guest-Laptop | PACS | Blocked |  Unreachable from DSW1 (192.168.60.2) |
+| Guest internet | Guest-Laptop | 8.8.8.8 | Allowed |  Replies |
+| Clinic guest isolation | Clinic guest | PACS, Clinical | Blocked |  Unreachable from R2 (192.168.160.1) |
+| Clinic guest internet | Clinic guest | 8.8.8.8 | Allowed |  4/4 replies |
+| IoT → clinical | Infusion-Pump | Clinical PC | Allowed |  4/4 replies |
+| IoT → PACS | Infusion-Pump | PACS | Blocked |  Unreachable from DSW1 (192.168.50.2) |
+| IoT → internet | Infusion-Pump | 8.8.8.8 | Blocked |  Unreachable |
+| OSPF | R1 | | Core neighbors FULL |  2.2.2.2 (DSW1) and 3.3.3.3 (DSW2); R2's routes confirmed by the clinic tests |
+| EtherChannel | DSW1 | | Po1 bundled |  Po1(SU), Gi1/0/1(P), Gi1/0/2(P) |
 
 The first ping in a few tests times out while ARP resolves. That is expected.
 
@@ -192,14 +192,6 @@ Real problems I hit during the build, and how I found each one.
 
 ---
 
-## Possible next steps
-- Port security (sticky MACs) on the access ports
-- An SSH access-class limiting device management to the Admin and MGMT subnets
-- An HSRP failover test: shut DSW1's SVI mid-ping and confirm DSW2 takes over
-- NTP and Syslog pointed at the NMS server
-- Wireless guest access, and more floors (ICU, ER, surgery) as extra access switches
-
----
 
 ## Repo contents
 ```
@@ -209,4 +201,3 @@ hospital-network-lab/
 └── screenshots/
 ```
 
-To explore the lab, open the `.pkt` file in Cisco Packet Tracer 9.0 or later. Device login: `netadmin` / `Cisco123`, enable secret `class123` (lab credentials only).
